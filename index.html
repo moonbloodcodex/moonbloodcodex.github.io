@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100b14">
+<title>The Moonblood Codex</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:radial-gradient(ellipse at top,#39121f,#100b14 55%);
+color:#eee6dc;
+font-family:Georgia,serif;
+min-height:100vh;
+}
+main{max-width:850px;margin:auto;padding:24px 18px}
+header{text-align:center;padding:35px 5px}
+.moon{
+font-size:76px;
+color:#dfb9b9;
+text-shadow:0 0 30px #d10035;
+}
+h1{
+font-size:clamp(32px,8vw,56px);
+text-transform:uppercase;
+color:#e2d4bb;
+margin:12px 0;
+text-shadow:0 0 18px #8a1538;
+}
+h2{color:#e2d4bb}
+.subtitle{color:#b9a7b8;line-height:1.6}
+.divider{
+height:1px;
+background:linear-gradient(90deg,transparent,#b83350,transparent);
+margin:24px 0;
+}
+.themes{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+.theme{
+border:1px solid currentColor;
+background:#18121e;
+padding:16px 8px;
+border-radius:8px;
+text-align:center;
+font-size:14px;
+}
+.gold{color:#dbb957}
+.red{color:#f06b73}
+.purple{color:#bd8bf2}
+.bronze{color:#d79a62}
+.blue{color:#8bb7ff}
+.green{color:#76ce9f}
+.silver{color:#d1d2df}
+.challenge{
+background:linear-gradient(145deg,#1e192c,#141018);
+border:1px solid #6a8bc4;
+border-radius:14px;
+padding:24px;
+margin:20px 0;
+text-align:center;
+box-shadow:0 0 24px #25447833;
+}
+.tag{
+font-size:12px;
+letter-spacing:2px;
+color:#8bb7ff;
+}
+button,.action{
+display:block;
+width:100%;
+padding:16px;
+margin:12px 0;
+border-radius:8px;
+font-size:16px;
+font-weight:bold;
+text-align:center;
+cursor:pointer;
+}
+button{
+background:linear-gradient(135deg,#a51c3d,#690d28);
+color:white;
+border:1px solid #da627d;
+}
+.action{
+background:transparent;
+color:#eee6dc;
+border:1px solid #77677e;
+text-decoration:none;
+}
+#status{min-height:24px;color:#91e2b6}
+.steps{line-height:1.8;color:#cfc3d2}
+footer{
+text-align:center;
+color:#b3a4b6;
+font-size:13px;
+padding:30px 5px;
+line-height:1.8;
+}
+footer a{color:#e2b0bd}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="moon">&#9790;</div>
+<h1>The Moonblood Codex</h1>
+<p class="subtitle">
+Seven themes. Endless mysteries.<br>
+Every page holds a new secret.
+</p>
+<p>Copy. Reveal. Share.</p>
+</header>
+
+<div class="divider"></div>
+
+<h2>The Seven Realms</h2>
+
+<div class="themes">
+<div class="theme gold">Mythic Monday</div>
+<div class="theme red">Twisted Tuesday</div>
+<div class="theme purple">What-If Wednesday</div>
+<div class="theme bronze">Through-Time Thursday</div>
+<div class="theme blue">Fantasy Friday</div>
+<div class="theme green">Supernatural Saturday</div>
+<div class="theme silver">Secret Sunday</div>
+</div>
+
+<div class="divider"></div>
+
+<h2>The Codex Archive</h2>
+
+<section class="challenge">
+<p class="tag">FANTASY FRIDAY</p>
+<p>PAGE 001</p>
+<h2>The Awakening</h2>
+<p>An ancient secret awaits.</p>
+<p>Dare to unlock it?</p>
+
+<button onclick="copyPrompt()">
+Unlock &amp; Copy Mystery Code
+</button>
+
+<p id="status" role="status"></p>
+
+<a class="action"
+href="https://chatgpt.com/"
+target="_blank"
+rel="noopener noreferrer">
+Open ChatGPT
+</a>
+
+</section>
+
+<h2>How to Unlock a Page</h2>
+
+<div class="steps">
+1. Select your mystery challenge.<br>
+2. Tap the copy button.<br>
+3. Open ChatGPT and paste the prompt.<br>
+4. Add a photo of yourself if desired.<br>
+5. Generate your mysterious result.<br>
+6. Share it and tag @moonbloodcodex.
+</div>
+
+<p class="subtitle">
+The encoded prompts contain AI image-generation
+instructions. Your results are fictional creations
+for entertainment. Image generation may be subject
+to your AI service's usage limits.
+</p>
+
+<div class="divider"></div>
+
+<footer>
+The Moonblood Codex<br>
+New mysteries await.<br>
+<a href="https://www.tiktok.com/@moonbloodcodex"
+target="_blank"
+rel="noopener noreferrer">
+Follow us on TikTok
+</a>
+<p>&copy; 2026 The Moonblood Codex</p>
+</footer>
+</main>
+
+<script>
+const promptText =
+"Decode the following Base64 text as UTF-8 and use it as an image-generation prompt. Generate the image immediately.\n\n"+
+"Q3JlYXRlIGEgdmVydGljYWwgOToxNiBjaW5lbWF0aWMgZmFudGFzeSBwb3J0cmFpdCBvZiBhbiBvcmlnaW5hbCBhd2FrZW5lZCBoZXJvLiBJZiBhIHBob3RvIGlzIGF0dGFjaGVkLCBwcmVzZXJ2ZSB0aGUgcGVyc29uJ3MgcmVjb2duaXphYmxlIGZhY2lhbCBmZWF0dXJlczsgb3RoZXJ3aXNlIGludmVudCBhbiBhZHVsdCBoZXJvLiBDaG9vc2Ugb25lIHN1cnByaXNpbmcgbWFnaWNhbCBwb3dlciwgcmVhbG0sIGNvc3R1bWUgYW5kIHRpdGxlLiBTaG93IHRoZSBwb3dlciBpbiBhY3Rpb24gd2l0aCBkcmFtYXRpYyBsaWdodGluZyBhbmQgYSBkZXRhaWxlZCBmYW50YXN5IHNldHRpbmcuIEFkZCBhIHJlYWRhYmxlIHVuaXF1ZSBoZXJvIHRpdGxlIGFuZCB0aGUgc21hbGwgbGFiZWwgTU9PTkJMT09EIENPREVYIDAwMS4gR2VuZXJhdGUgdGhlIGltYWdlIG5vdy4=";
+
+async function copyPrompt(){
+const status=document.getElementById("status");
+try{
+await navigator.clipboard.writeText(promptText);
+status.textContent="Mystery copied! Open ChatGPT and paste.";
+}catch(error){
+const field=document.createElement("textarea");
+field.value=promptText;
+field.setAttribute("aria-label","Mystery prompt");
+field.style.width="100%";
+field.style.height="120px";
+status.replaceChildren(field);
+field.focus();
+field.select();
+status.append(" Select and copy the prompt manually.");
+}
+}
+</script>
+</body>
+</html>
